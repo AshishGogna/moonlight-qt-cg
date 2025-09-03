@@ -188,7 +188,7 @@ ApplicationWindow {
 
                 NavigableToolButton {
                     // Only make the button visible if the user has navigated somewhere.
-                    visible: stackView.depth > 1
+                    visible: stackView.depth > 0
 
                     iconSource: "qrc:/res/arrow_left.svg"
 

@@ -7,23 +7,28 @@ Item {
     anchors.fill: parent
 
     // Background image
-    Image {
-        id: background
-        anchors.fill: parent
-        source: "qrc:/res/background.jpg"
-        fillMode: Image.PreserveAspectCrop
-        opacity: 0.8
+Image {
+    id: background
+    anchors {
+        left: parent.left
+        top: parent.top
     }
+    width: Math.max(parent.width, parent.height * (sourceSize.width / sourceSize.height))
+    height: Math.max(parent.height, parent.width * (sourceSize.height / sourceSize.width))
+    source: "qrc:/res/landing_background.png"
+    fillMode: Image.PreserveAspectFit
+    opacity: 1
+}
 
     // Dark overlay for better text visibility
-    Rectangle {
-        anchors.fill: parent
-        color: "#80000000"
-    }
+    // Rectangle {
+       //  anchors.fill: parent
+       //  color: "#80000000"
+    // }
 
     ColumnLayout {
         anchors.centerIn: parent
-        spacing: 40
+        spacing: 20
         width: parent.width * 0.8
 
         // Title
@@ -47,30 +52,28 @@ Item {
             wrapMode: Text.WordWrap
         }
 
-        // DIY Button
+        // DIY Button with Image
         Button {
             id: diyButton
-            text: qsTr("DIY")
-            font.pixelSize: 18
-            Layout.preferredWidth: 200
-            Layout.preferredHeight: 50
+            Layout.preferredWidth: 700
+            Layout.preferredHeight: 300  
             Layout.alignment: Qt.AlignHCenter
             
-            background: Rectangle {
-                color: diyButton.down ? "#4CAF50" : "#8BC34A"
-                radius: 25
-            }
+            // Remove the default button background and padding
+            background: Item {}
+            padding: 0
             
-            contentItem: Text {
-                text: diyButton.text
-                color: "white"
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
+            // Image content
+            contentItem: Image {
+                source: "qrc:/res/start_console_button.png"
+                fillMode: Image.PreserveAspectFit
+                sourceSize.width: parent.width
+                sourceSize.height: parent.height
             }
             
             onClicked: {
-                // Navigate directly to the main app view
-                stackView.replace(null, "qrc:/gui/PcView.qml")
+                // Navigate to the DIY Screen
+                stackView.push(null, "qrc:/gui/DIYScreen.qml")
             }
         }
     }

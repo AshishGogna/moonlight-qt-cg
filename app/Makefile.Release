@@ -99,6 +99,7 @@ SOURCES       = backend/nvaddress.cpp \
 		streaming/video/ffmpeg-renderers/vt_metal.mm \
 		streaming/audio/renderers/soundioaudiorenderer.cpp release/gui_GamepadMapper_qml.cpp \
 		release/gui_LandingScreen_qml.cpp \
+		release/gui_DIYScreen_qml.cpp \
 		release/gui_CenteredGridView_qml.cpp \
 		release/gui_PcView_qml.cpp \
 		release/gui_NavigableToolButton_qml.cpp \
@@ -186,6 +187,7 @@ OBJECTS       = release/nvaddress.o \
 		release/soundioaudiorenderer.o \
 		release/gui_GamepadMapper_qml.o \
 		release/gui_LandingScreen_qml.o \
+		release/gui_DIYScreen_qml.o \
 		release/gui_CenteredGridView_qml.o \
 		release/gui_PcView_qml.o \
 		release/gui_NavigableToolButton_qml.o \
@@ -407,7 +409,7 @@ dist: distdir FORCE
 distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
-	$(COPY_FILE) --parents gui/GamepadMapper.qml gui/LandingScreen.qml gui/CenteredGridView.qml gui/PcView.qml gui/NavigableToolButton.qml gui/CliQuitStreamSegue.qml gui/AutoResizingComboBox.qml gui/SettingsView.qml gui/NavigableItemDelegate.qml gui/NavigableDialog.qml gui/NavigableMenu.qml gui/NavigableMenuItem.qml gui/ErrorMessageDialog.qml gui/CliStartStreamSegue.qml gui/StreamSegue.qml gui/NavigableMessageDialog.qml gui/AppView.qml gui/QuitSegue.qml gui/main.qml gui/CliPair.qml $(DISTDIR)/
+	$(COPY_FILE) --parents gui/GamepadMapper.qml gui/LandingScreen.qml gui/DIYScreen.qml gui/CenteredGridView.qml gui/PcView.qml gui/NavigableToolButton.qml gui/CliQuitStreamSegue.qml gui/AutoResizingComboBox.qml gui/SettingsView.qml gui/NavigableItemDelegate.qml gui/NavigableDialog.qml gui/NavigableMenu.qml gui/NavigableMenuItem.qml gui/ErrorMessageDialog.qml gui/CliStartStreamSegue.qml gui/StreamSegue.qml gui/NavigableMessageDialog.qml gui/AppView.qml gui/QuitSegue.qml gui/main.qml gui/CliPair.qml $(DISTDIR)/
 	$(COPY_FILE) --parents qml.qrc $(DISTDIR)/
 	$(COPY_FILE) --parents resources.qrc qml_qmlcache.qrc $(DISTDIR)/
 	$(COPY_FILE) --parents /opt/homebrew/share/qt/mkspecs/features/data/dummy.cpp $(DISTDIR)/
@@ -439,9 +441,9 @@ check: first
 
 benchmark: first
 
-compiler_qmlcache_make_all: release/gui_GamepadMapper_qml.cpp release/gui_LandingScreen_qml.cpp release/gui_CenteredGridView_qml.cpp release/gui_PcView_qml.cpp release/gui_NavigableToolButton_qml.cpp release/gui_CliQuitStreamSegue_qml.cpp release/gui_AutoResizingComboBox_qml.cpp release/gui_SettingsView_qml.cpp release/gui_NavigableItemDelegate_qml.cpp release/gui_NavigableDialog_qml.cpp release/gui_NavigableMenu_qml.cpp release/gui_NavigableMenuItem_qml.cpp release/gui_ErrorMessageDialog_qml.cpp release/gui_CliStartStreamSegue_qml.cpp release/gui_StreamSegue_qml.cpp release/gui_NavigableMessageDialog_qml.cpp release/gui_AppView_qml.cpp release/gui_QuitSegue_qml.cpp release/gui_main_qml.cpp release/gui_CliPair_qml.cpp
+compiler_qmlcache_make_all: release/gui_GamepadMapper_qml.cpp release/gui_LandingScreen_qml.cpp release/gui_DIYScreen_qml.cpp release/gui_CenteredGridView_qml.cpp release/gui_PcView_qml.cpp release/gui_NavigableToolButton_qml.cpp release/gui_CliQuitStreamSegue_qml.cpp release/gui_AutoResizingComboBox_qml.cpp release/gui_SettingsView_qml.cpp release/gui_NavigableItemDelegate_qml.cpp release/gui_NavigableDialog_qml.cpp release/gui_NavigableMenu_qml.cpp release/gui_NavigableMenuItem_qml.cpp release/gui_ErrorMessageDialog_qml.cpp release/gui_CliStartStreamSegue_qml.cpp release/gui_StreamSegue_qml.cpp release/gui_NavigableMessageDialog_qml.cpp release/gui_AppView_qml.cpp release/gui_QuitSegue_qml.cpp release/gui_main_qml.cpp release/gui_CliPair_qml.cpp
 compiler_qmlcache_clean:
-	-$(DEL_FILE) release/gui_GamepadMapper_qml.cpp release/gui_LandingScreen_qml.cpp release/gui_CenteredGridView_qml.cpp release/gui_PcView_qml.cpp release/gui_NavigableToolButton_qml.cpp release/gui_CliQuitStreamSegue_qml.cpp release/gui_AutoResizingComboBox_qml.cpp release/gui_SettingsView_qml.cpp release/gui_NavigableItemDelegate_qml.cpp release/gui_NavigableDialog_qml.cpp release/gui_NavigableMenu_qml.cpp release/gui_NavigableMenuItem_qml.cpp release/gui_ErrorMessageDialog_qml.cpp release/gui_CliStartStreamSegue_qml.cpp release/gui_StreamSegue_qml.cpp release/gui_NavigableMessageDialog_qml.cpp release/gui_AppView_qml.cpp release/gui_QuitSegue_qml.cpp release/gui_main_qml.cpp release/gui_CliPair_qml.cpp
+	-$(DEL_FILE) release/gui_GamepadMapper_qml.cpp release/gui_LandingScreen_qml.cpp release/gui_DIYScreen_qml.cpp release/gui_CenteredGridView_qml.cpp release/gui_PcView_qml.cpp release/gui_NavigableToolButton_qml.cpp release/gui_CliQuitStreamSegue_qml.cpp release/gui_AutoResizingComboBox_qml.cpp release/gui_SettingsView_qml.cpp release/gui_NavigableItemDelegate_qml.cpp release/gui_NavigableDialog_qml.cpp release/gui_NavigableMenu_qml.cpp release/gui_NavigableMenuItem_qml.cpp release/gui_ErrorMessageDialog_qml.cpp release/gui_CliStartStreamSegue_qml.cpp release/gui_StreamSegue_qml.cpp release/gui_NavigableMessageDialog_qml.cpp release/gui_AppView_qml.cpp release/gui_QuitSegue_qml.cpp release/gui_main_qml.cpp release/gui_CliPair_qml.cpp
 release/gui_GamepadMapper_qml.cpp: gui/GamepadMapper.qml \
 		/opt/homebrew/share/qt/libexec/qmlcachegen
 	/opt/homebrew/share/qt/libexec/qmlcachegen --resource=/Users/gogna/AG/cloud-console/moonlight-qt-cg/app/qml.qrc -o release/gui_GamepadMapper_qml.cpp gui/GamepadMapper.qml
@@ -449,6 +451,10 @@ release/gui_GamepadMapper_qml.cpp: gui/GamepadMapper.qml \
 release/gui_LandingScreen_qml.cpp: gui/LandingScreen.qml \
 		/opt/homebrew/share/qt/libexec/qmlcachegen
 	/opt/homebrew/share/qt/libexec/qmlcachegen --resource=/Users/gogna/AG/cloud-console/moonlight-qt-cg/app/qml.qrc -o release/gui_LandingScreen_qml.cpp gui/LandingScreen.qml
+
+release/gui_DIYScreen_qml.cpp: gui/DIYScreen.qml \
+		/opt/homebrew/share/qt/libexec/qmlcachegen
+	/opt/homebrew/share/qt/libexec/qmlcachegen --resource=/Users/gogna/AG/cloud-console/moonlight-qt-cg/app/qml.qrc -o release/gui_DIYScreen_qml.cpp gui/DIYScreen.qml
 
 release/gui_CenteredGridView_qml.cpp: gui/CenteredGridView.qml \
 		/opt/homebrew/share/qt/libexec/qmlcachegen
@@ -552,11 +558,14 @@ release/qrc_resources.cpp: resources.qrc \
 		res/baseline-check_circle_outline-24px.svg \
 		res/discord.svg \
 		res/warning_FILL1_wght300_GRAD200_opsz24.svg \
+		res/background.png \
 		res/moonlight.svg \
 		res/update.svg \
 		res/settings.svg \
 		res/baseline-warning-24px.svg \
 		res/question_mark.svg \
+		res/start_console_button.png \
+		res/start_console_button_shadow.png \
 		res/ic_add_to_queue_white_48px.svg \
 		res/stop_FILL1_wght700_GRAD200_opsz48.svg \
 		res/baseline-error_outline-24px.svg \
@@ -566,6 +575,7 @@ release/qrc_resources.cpp: resources.qrc \
 		res/desktop_windows-48px.svg \
 		res/arrow_left.svg \
 		res/baseline-help_outline-24px.svg \
+		res/landing_background.png \
 		res/baseline-lock-24px.svg \
 		languages/qml_bg.qm \
 		languages/qml_lt.ts \
@@ -631,6 +641,7 @@ release/qrc_qml_qmlcache.cpp: qml_qmlcache.qrc \
 		/opt/homebrew/share/qt/libexec/rcc \
 		gui/GamepadMapper.qml \
 		gui/LandingScreen.qml \
+		gui/DIYScreen.qml \
 		gui/CenteredGridView.qml \
 		gui/PcView.qml \
 		gui/NavigableToolButton.qml \
@@ -18086,6 +18097,9 @@ release/gui_GamepadMapper_qml.o: release/gui_GamepadMapper_qml.cpp
 
 release/gui_LandingScreen_qml.o: release/gui_LandingScreen_qml.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release/gui_LandingScreen_qml.o release/gui_LandingScreen_qml.cpp
+
+release/gui_DIYScreen_qml.o: release/gui_DIYScreen_qml.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release/gui_DIYScreen_qml.o release/gui_DIYScreen_qml.cpp
 
 release/gui_CenteredGridView_qml.o: release/gui_CenteredGridView_qml.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release/gui_CenteredGridView_qml.o release/gui_CenteredGridView_qml.cpp

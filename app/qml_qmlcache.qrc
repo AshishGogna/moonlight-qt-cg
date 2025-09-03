@@ -21,6 +21,7 @@
         <file alias="gui/CenteredGridView.qml">gui/CenteredGridView.qml</file>
         <file alias="gui/CliPair.qml">gui/CliPair.qml</file>
         <file alias="gui/LandingScreen.qml">gui/LandingScreen.qml</file>
+        <file alias="gui/DIYScreen.qml">gui/DIYScreen.qml</file>
         <file alias="gui/qmldir">gui/qmldir</file>
     </qresource>
 </RCC>

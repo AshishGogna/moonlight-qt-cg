@@ -145,6 +145,13 @@ namespace _gui_LandingScreen_qml {
         reinterpret_cast<const QV4::CompiledData::Unit*>(&qmlData), &aotBuiltFunctions[0], nullptr
     };
 }
+namespace _gui_DIYScreen_qml { 
+    extern const unsigned char qmlData[];
+    extern const QQmlPrivate::AOTCompiledFunction aotBuiltFunctions[];
+    const QQmlPrivate::CachedQmlUnit unit = {
+        reinterpret_cast<const QV4::CompiledData::Unit*>(&qmlData), &aotBuiltFunctions[0], nullptr
+    };
+}
 
 }
 namespace {
@@ -179,6 +186,7 @@ Registry::Registry() {
     resourcePathToCachedUnit.insert(QStringLiteral("/gui/CenteredGridView.qml"), &QmlCacheGeneratedCode::_gui_CenteredGridView_qml::unit);
     resourcePathToCachedUnit.insert(QStringLiteral("/gui/CliPair.qml"), &QmlCacheGeneratedCode::_gui_CliPair_qml::unit);
     resourcePathToCachedUnit.insert(QStringLiteral("/gui/LandingScreen.qml"), &QmlCacheGeneratedCode::_gui_LandingScreen_qml::unit);
+    resourcePathToCachedUnit.insert(QStringLiteral("/gui/DIYScreen.qml"), &QmlCacheGeneratedCode::_gui_DIYScreen_qml::unit);
     QQmlPrivate::RegisterQmlUnitCacheHook registration;
     registration.structVersion = 0;
     registration.lookupCachedQmlUnit = &lookupCachedUnit;
