@@ -558,13 +558,15 @@ release/qrc_resources.cpp: resources.qrc \
 		res/baseline-check_circle_outline-24px.svg \
 		res/discord.svg \
 		res/warning_FILL1_wght300_GRAD200_opsz24.svg \
-		res/background.png \
 		res/moonlight.svg \
+		res/power_icon_purple.png \
 		res/update.svg \
 		res/settings.svg \
 		res/baseline-warning-24px.svg \
 		res/question_mark.svg \
 		res/start_console_button.png \
+		res/start_console_button_hover.png \
+		res/logotype.png \
 		res/start_console_button_shadow.png \
 		res/ic_add_to_queue_white_48px.svg \
 		res/stop_FILL1_wght700_GRAD200_opsz48.svg \
@@ -572,6 +574,7 @@ release/qrc_resources.cpp: resources.qrc \
 		res/ic_videogame_asset_white_48px.svg \
 		res/play_arrow_FILL1_wght700_GRAD200_opsz48.svg \
 		res/no_app_image.png \
+		res/power_icon.png \
 		res/desktop_windows-48px.svg \
 		res/arrow_left.svg \
 		res/baseline-help_outline-24px.svg \
