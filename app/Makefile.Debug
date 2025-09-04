@@ -421,9 +421,7 @@ debug/qrc_resources.cpp: resources.qrc \
 		res/baseline-warning-24px.svg \
 		res/question_mark.svg \
 		res/start_console_button.png \
-		res/start_console_button_hover.png \
 		res/logotype.png \
-		res/start_console_button_shadow.png \
 		res/ic_add_to_queue_white_48px.svg \
 		res/stop_FILL1_wght700_GRAD200_opsz48.svg \
 		res/baseline-error_outline-24px.svg \
@@ -512,6 +510,7 @@ debug/qrc_qml.cpp: qml.qrc \
 		gui/NavigableMenu.qml \
 		gui/NavigableMenuItem.qml \
 		gui/ErrorMessageDialog.qml \
+		gui/StartConsoleScreen.qml \
 		gui/qmldir \
 		gui/CliStartStreamSegue.qml \
 		gui/StreamSegue.qml \

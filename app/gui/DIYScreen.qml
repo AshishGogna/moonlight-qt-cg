@@ -71,7 +71,7 @@ Item {
                     id: stepContainer
                     width: parent.width
                     height: stepHeader.height + (expanded ? (contentLoader.item ? contentLoader.item.height : 0) + 20 : 0)
-                    color: "#1F284A"
+                    color: "#1D2647"
                     radius: 10
                     clip: true
                     
@@ -175,19 +175,32 @@ Item {
                 text: "Select your cloud provider"
                 font.bold: true
                 width: parent.width
+                color: "white"
             }
             
             ComboBox {
+                id: cloudCombo
                 width: parent.width
                 model: ["AWS", "GCP", "Azure"]
             }
             
-            TextField {
+            Text {
+                text: "Configure your cloud provider credentials locally"
+                font.bold: true
                 width: parent.width
-                placeholderText: "Enter API Key"
-                placeholderTextColor: "#AAAAAA"
-                Material.foreground: "#AAAAAA"
+                color: "white"
             }
+
+            Loader {
+                id: providerLoader
+                width: parent.width
+                active: true
+                sourceComponent: (cloudCombo.currentIndex === 0 ? awsComponent :
+                                cloudCombo.currentIndex === 1 ? gcpComponent :
+                                cloudCombo.currentIndex === 2 ? azureComponent : null)
+                height: item ? item.implicitHeight : 0
+            }
+
             
             Button {
                 text: "Save Configuration"
@@ -196,6 +209,46 @@ Item {
         }
     }
     
+    // AWS Component
+    Component {
+        id: awsComponent
+        Item {
+            width: parent.width
+            Column {
+                spacing: 5
+                
+                Text { text: "AWS Access Key"; color: "white" }
+                TextField { width: parent.width; placeholderText: "Enter AWS Key" }
+            }
+        }
+    }
+
+    // GCP Component
+    Component {
+        id: gcpComponent
+        Item {
+            width: parent.width
+            Column {
+                spacing: 5
+                Text { text: "GCP Project ID"; color: "white" }
+                TextField { width: parent.width; placeholderText: "Enter Project ID" }
+            }
+        }
+    }
+
+    // Azure Component
+    Component {
+        id: azureComponent
+        Item {
+            width: parent.width
+            Column {
+                spacing: 5
+                Text { text: "Azure Subscription ID"; color: "white" }
+                TextField { width: parent.width; placeholderText: "Enter Subscription ID" }
+            }
+        }
+    }
+
     // Step 2 Component
     Component {
         id: step2Component

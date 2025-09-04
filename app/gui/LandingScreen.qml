@@ -133,7 +133,7 @@ Item {
                 }
 
                 onClicked: {
-                    stackView.push(null, "qrc:/gui/DIYScreen.qml")
+                    stackView.push(null, "qrc:/gui/StartConsoleScreen.qml")
                 }
             }
         }

@@ -21,6 +21,7 @@
         <file>gui/CliPair.qml</file>
         <file>gui/LandingScreen.qml</file>
         <file>gui/DIYScreen.qml</file>
+        <file>gui/StartConsoleScreen.qml</file>
         <file>gui/qmldir</file>
     </qresource>
 </RCC>
